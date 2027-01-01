@@ -6,67 +6,90 @@
   <title>MessMate BD — Student Mess Management</title>
   <meta name="description" content="MessMate BD helps students in Bangladesh track mess members, daily meals, bazar expenses and monthly bills." />
   <style>
+    /* Design-system tokens: single source of truth for colour, type,
+       spacing and corner radius. Use these variables, not raw values. */
     :root {
-      --green: #0f7a4d;
-      --green-dark: #0a5c3a;
-      --ink: #1c2420;
-      --muted: #5b6b62;
-      --bg: #f6f8f6;
-      --card: #ffffff;
-      --border: #dde5de;
+      /* Colour */
+      --color-background: #f6f8f6;
+      --color-surface: #ffffff;
+      --color-text: #1c2420;
+      --color-muted: #5b6b62;
+      --color-primary: #0f7a4d;
+      --color-primary-dark: #0a5c3a;
+      --color-accent: #ffd75e;
+      --color-border: #dde5de;
+
+      /* Typography */
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+      /* Spacing scale (0.25rem base) */
+      --space-1: 0.25rem;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-5: 1.25rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      --space-12: 3rem;
+
+      /* Border-radius scale */
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-pill: 999px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
+      font-family: var(--font-sans);
+      background: var(--color-background);
+      color: var(--color-text);
       line-height: 1.6;
     }
     header {
-      background: var(--green-dark);
+      background: var(--color-primary-dark);
       color: #fff;
-      padding: 1rem 1.25rem;
+      padding: var(--space-4) var(--space-5);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
+      gap: var(--space-3);
     }
     .logo { font-size: 1.35rem; font-weight: 700; letter-spacing: 0.02em; }
-    .logo span { color: #ffd75e; }
-    nav { display: flex; flex-wrap: wrap; gap: 1rem; }
+    .logo span { color: var(--color-accent); }
+    nav { display: flex; flex-wrap: wrap; gap: var(--space-4); }
     nav a { color: #e8f3ec; text-decoration: none; font-size: 0.95rem; }
     nav a:hover, nav a:focus { text-decoration: underline; }
-    main { max-width: 960px; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
-    .hero h1 { font-size: 2rem; line-height: 1.25; margin-bottom: 0.75rem; }
-    .hero p { color: var(--muted); max-width: 42rem; }
+    main { max-width: 960px; margin: 0 auto; padding: var(--space-8) var(--space-5) var(--space-12); }
+    .hero h1 { font-size: 2rem; line-height: 1.25; margin-bottom: var(--space-3); }
+    .hero p { color: var(--color-muted); max-width: 42rem; }
     .demo-note {
-      margin-top: 1.25rem;
+      margin-top: var(--space-5);
       background: #fff8e1;
       border: 1px solid #f0d98c;
-      border-radius: 8px;
-      padding: 0.75rem 1rem;
+      border-radius: var(--radius-sm);
+      padding: var(--space-3) var(--space-4);
       font-size: 0.95rem;
     }
     .cards {
-      margin-top: 2rem;
+      margin-top: var(--space-8);
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 1rem;
+      gap: var(--space-4);
     }
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.25rem;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: var(--space-5);
     }
-    .card h2 { font-size: 1.05rem; margin-bottom: 0.4rem; color: var(--green-dark); }
-    .card p { color: var(--muted); font-size: 0.95rem; }
+    .card h2 { font-size: 1.05rem; margin-bottom: 0.4rem; color: var(--color-primary-dark); }
+    .card p { color: var(--color-muted); font-size: 0.95rem; }
     footer {
-      border-top: 1px solid var(--border);
-      padding: 1.25rem;
+      border-top: 1px solid var(--color-border);
+      padding: var(--space-5);
       text-align: center;
-      color: var(--muted);
+      color: var(--color-muted);
       font-size: 0.9rem;
     }
   </style>
